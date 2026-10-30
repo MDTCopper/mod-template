@@ -18,11 +18,11 @@ ext {
     // use a release tag or a commit hash
     // do not use `snapshot`. it's for github release
     // do not use `-SNAPSHOT`. it'll stuck for a long time because jitpack rebuild it everytime you fetch
-    copperVersion = 'cbe91ff356'
+    copperVersion = '6f2c1b215f'
     // fetch this field from https://github.com/MDTCopper/loader/blob/<copperVersion>/gradle.properties
     // replace <copperVersion> to the value of copperVersion variable above
-    mixinVersion = '0.1.3'
-    gameVersion = 'v159.7'
+    mixinVersion = '0.1.7'
+    gameVersion = 'v160.7'
 }
 
 configurations {
