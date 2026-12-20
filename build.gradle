@@ -18,15 +18,15 @@ ext {
     // use a release tag or a commit hash
     // do not use `snapshot`. it's for github release
     // do not use `-SNAPSHOT`. it'll stuck for a long time because jitpack rebuild it everytime you fetch
-    copperVersion = '6f2c1b215f'
+    copperVersion = '6b26551'
     // fetch this field from https://github.com/MDTCopper/loader/blob/<copperVersion>/gradle.properties
     // replace <copperVersion> to the value of copperVersion variable above
-    mixinVersion = '0.1.7'
-    gameVersion = 'v160.7'
+    mixinVersion = '0.2.4'
+    gameVersion = 'v160.8'
 }
 
 configurations {
-    loaderDesktop { transitive = false }
+    loaderStandalone { transitive = false }
 }
 
 dependencies {
@@ -39,7 +39,7 @@ dependencies {
     annotationProcessor "com.github.MDTCopper:Mixin:$mixinVersion:processor"
 
     // for mod debugging
-    loaderDesktop "com.github.MDTCopper.loader:desktop:$copperVersion"
+    loaderStandalone "com.github.MDTCopper.loader:standalone:$copperVersion"
 }
 
 jar {
@@ -69,17 +69,17 @@ tasks.register('downloadLoader') {
         if (target.exists())
             return
 
-        def desktopJar = configurations.loaderDesktop.resolve().find {
-            it.name.endsWith('.jar') && it.name.contains('desktop')
+        def standaloneJar = configurations.loaderStandalone.resolve().find {
+            it.name.endsWith('.jar') && it.name.contains('standalone')
         }
-        if (desktopJar == null) {
+        if (standaloneJar == null) {
             throw new GradleException(
                     "failed to parse loader: $copperVersion"
             )
         }
 
         target.parentFile?.mkdirs()
-        target.bytes = desktopJar.bytes
+        target.bytes = standaloneJar.bytes
         logger.lifecycle("downloaded loader: $copperVersion")
     }
 }
