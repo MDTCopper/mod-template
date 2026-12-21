@@ -1,5 +1,5 @@
 plugins {
-    id 'io.github.mdtcopper.smelter' version '0.1.0'
+    id 'io.github.mdtcopper.smelter' version '6630e394f7'
 }
 
 sourceSets {
