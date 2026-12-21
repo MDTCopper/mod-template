@@ -14,7 +14,7 @@ public abstract class MyPatch {
         Log.info("Injected into Vars::finishLaunch by example mod.");
     }
 
-    // Example MixinExtras usage (bundled with Copper Mixin 0.2.4+):
+    // Example MixinExtras usage (bundled with Copper Mixin 0.2.5+):
     @ModifyExpressionValue(
         method = "finishLaunch",
         at = @At(value = "INVOKE", target = "Lmindustry/core/Version;buildString()Ljava/lang/String;")
