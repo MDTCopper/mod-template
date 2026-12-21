@@ -1,1 +1,17 @@
+pluginManagement {
+    repositories {
+        mavenLocal()
+        gradlePluginPortal()
+        mavenCentral()
+        maven { url = 'https://www.jitpack.io' }
+    }
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == 'io.github.mdtcopper.smelter') {
+                useModule("com.github.MDTCopper:smelter:${requested.version}")
+            }
+        }
+    }
+}
+
 rootProject.name = 'mod-template'

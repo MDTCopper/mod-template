@@ -1,12 +1,15 @@
 {
   "version": 1,
   "config": {
-    "required": true,
-    "minVersion": "0.8",
     "package": "example.examplemod.patch.impl",
     "mixins": {
-      "*": [
+      "common": [
         "MyPatch"
+      ]
+    },
+    "access": {
+      "accessible": [
+        "mindustry.core.GameState#state"
       ]
     }
   }
