@@ -7,7 +7,7 @@ pluginManagement {
     }
     resolutionStrategy {
         eachPlugin {
-            if (requested.id.id == 'io.github.mdtcopper.smelter') {
+            if (requested.id.id == 'com.github.MDTCopper.smelter') {
                 useModule("com.github.MDTCopper:smelter:${requested.version}")
             }
         }

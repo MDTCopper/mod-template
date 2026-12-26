@@ -1,5 +1,5 @@
 plugins {
-    id 'io.github.mdtcopper.smelter' version '6630e394f7'
+    id 'com.github.MDTCopper.smelter' version '9f528b8a9e'
 }
 
 sourceSets {
@@ -10,14 +10,17 @@ sourceSets {
 }
 
 smelter {
-    gameVersion = 'v160.8'
-    loaderVersion = '0.2.0'
+    gameVersion = 'v160.9'
+    loaderVersion = '24831d4dab'
 }
 
 dependencies {
     // Copper mods and vanilla Mindustry mod JARs (compile-only, eligible for access widening and
     // Mixin interface injection; Copper mods are also auto-scanned for @Mixin interfaces):
     // modCompileOnly files('path/to/your/dependency/mod.jar')
+
+    // Mods to load at runtime during runClient / runServer without adding to compileClasspath:
+    // modRuntimeOnly files('path/to/your/runtime-only/mod.jar')
 
     // Extra libraries to bundle inside your output mod JAR:
     // smelterInclude 'com.example:some-lib:1.0.0'
